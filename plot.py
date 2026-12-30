@@ -6,7 +6,7 @@ for f in glob.glob(os.path.expanduser("~/.local/share/fonts/inter/Inter-*.otf"))
 plt.rcParams["font.family"] = ["Inter", "DejaVu Sans"]
 def pct(f):
     s = [d["score"] for d in map(json.loads, open(f"results/{f}.jsonl")) if d["kind"] == "what"]; return 100 * sum(s) / len(s)
-A = {8: pct("base-8"), 24: pct("base-24"), 47.5: pct("base-47.5")}
+A = {8: pct("base-8"), 12: pct("base-12"), 16: pct("base-16"), 24: pct("base-24"), 47.5: pct("base-47.5")}
 B = {8: pct("lastkv-8"), 12: pct("lastkv-disk-12"), 16: pct("lastkv-disk-16"), 24: pct("lastkv-24"), 47.5: pct("lastkv-47.5"), 130: pct("lastkv-long-130-what-where-never")}
 print(A, B)
 ink, sec = "#ffffff", "#d6d6d6"
@@ -15,7 +15,7 @@ ax.axhline(18, color="#a8a8a8", lw=1.2, ls=(0, (4, 3)), zorder=1); ax.text(8, 13
 for D, c in ((A, "#338ced"), (B, "#e76624")):
     ax.plot(list(D), list(D.values()), color=c, lw=2.4, marker="o", ms=9, mec="#191919", mew=1.8, zorder=3)
 ax.text(53, 94, "Normal Qwen4", color=ink, fontsize=12.5, weight="bold", va="center")
-ax.text(53, 87.5, "longest walk tested: 47.5 min", color=sec, fontsize=11.5, va="center")
+ax.text(53, 87.5, "130 min does not fit on the GPU", color=sec, fontsize=11.5, va="center")
 ax.text(53, 47.5, "LastKV-Qwen4-Preview", color=ink, fontsize=12.5, weight="bold", va="center")
 ax.text(53, 41, "my own llama.cpp port", color=sec, fontsize=11.5, va="center")
 ax.annotate(f"{B[47.5]:.0f}%", (47.5, B[47.5]), (0, -17), textcoords="offset points", ha="center", color=ink, fontsize=11.5)

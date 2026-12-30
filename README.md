@@ -17,6 +17,10 @@ We compare two models on the same pictures and the same questions, both in 4-bit
 |---|---|---|---|
 | 8 min | which table had the one-off object | 6 / 6 | 6 / 6 |
 | 8 min | what was on table X at time T | 52.7 / 54 | 52.3 / 54 |
+| 12 min | which table had the one-off object | 8 / 8 | 7 / 8 |
+| 12 min | what was on table X at time T | 39.3 / 40 | 30.0 / 40 |
+| 16 min | which table had the one-off object | 11 / 11 | 10 / 11 |
+| 16 min | what was on table X at time T | 35.3 / 36 | 24.7 / 36 |
 | 24 min | which table had the one-off object | 14 / 16 | 8 / 16 |
 | 24 min | what was on table X at time T | 31.3 / 32 | 18.5 / 32 |
 | 47.5 min | which table had the one-off object | 27 / 31 | 11 / 31 |
