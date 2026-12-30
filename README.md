@@ -38,10 +38,12 @@ On the 130-minute walk, which normal Qwen4 cannot hold, LastKV got 6.3 / 30 and 
 
 - **The memory sharing causes the mix-ups.** LastKV lets 9 of its 10 long-memory layers read the notes (K/V) of layer 27. The same LastKV weights with
   sharing switched off, so that every layer keeps its own notes, do as well as normal Qwen4. That also gives up the memory saving. Set `LASTKV_SHARING=off` to try it.
-- **It mostly finds the right table and the wrong visit.** At 47.5 minutes, 53 of LastKV's 80 answers that were not fully right are exactly what was on the *same table on another visit* (about 4 would by chance).
+- **It mostly finds the right table and the wrong visit.** At 47.5 minutes, in 53 of LastKV's 80 answers that were not fully right, the scored things match the *same table on another visit* (about 4 would by chance).
 - LastKV holds the whole 130 minutes (3,900 pictures, about 450,000 tokens) in 31.3 GB. Normal Qwen4 fits 60 minutes (206,839 tokens, 98% right) and stopped fitting between 229,376 and 262,144 tokens.
 - It is not only the pictures: with the same walk written down as text, LastKV gets 14 / 32 at 47.5 minutes and normal Qwen4 31 / 32.
 - LastKV is good at unique facts in long text: 10 of 10 hidden codes at 399,486 tokens (8 of 10 at 199,542).
+
+**[See it table by table](TABLES.md)**: the robot's picture, the question, the correct answer and what each setup said, for all 40 tables.
 
 Every answer is in [`results/`](results); `python summarize.py` prints all scores.
 
@@ -177,6 +179,7 @@ Without a GPU you can still check our numbers: `python check/questions.py` makes
 | `run_all.sh`, `with_server.sh`, `serve.sh` | run everything, start and stop the model |
 | `sweep.sh` | the runs behind the two plots: `base`, `lastkv` or `nosharing` |
 | `results/`, `summarize.py`, `plot.py` | our answers, the scores, the plot |
+| [`TABLES.md`](TABLES.md), `table_list.py` | every table stop at 47.5 minutes with its picture, questions and answers |
 | `data/` | the camera pictures (5,328 of them) and what was really on the tables |
 | `setup/`, `patches/` | the build, the downloads, the LastKV port and the conversion |
 | `check/` | compare the port with the authors' code (`check/run.sh`), check our scores (`check/questions.py`) |
