@@ -2,6 +2,8 @@
 
 ![X2 walks from one table to the next, its head camera in the corner](pictures/walk.gif)
 
+The walk is real physics in MuJoCo, using the ACP walking policy from [x2-perception](https://github.com/meetsitaram/x2-perception) ([weights](https://huggingface.co/tinkerbuggy/x2-acp-contact-planner-tracker)).
+
 A simulated AgiBot X2 walks past 40 numbered tables, round after round, while the things on them change. A vision model gets
 the head-camera pictures, one every 2 seconds, and then has to answer questions from memory: *"At 16:20 you stood at table 5.
 Which three things were on it?"*
@@ -9,7 +11,7 @@ Which three things were on it?"*
 We compare two models on the same pictures and the same questions, both in 4-bit on one RTX 5090 (32 GB):
 
 - **Normal Qwen4** (35B-A3B)
-- **[LastKV-Qwen4-Preview](https://huggingface.co/ZefanCai/LastKV-Qwen4-Preview)**, which keeps far less in GPU memory, so much longer walks fit ([their code](https://github.com/Zefan-Cai/LastKV))
+- **[LastKV-Qwen4-Preview](https://huggingface.co/ZefanCai/LastKV-Qwen4-Preview)**, the same size of model, but its notes about the past take roughly a third of the GPU memory, so a much longer walk fits on the same card ([their code](https://github.com/Zefan-Cai/LastKV))
 
 ![Share of objects right against the length of the walk](pictures/plot.png)
 
@@ -129,7 +131,8 @@ Normal Qwen4, on the 47.5-minute walk:
 
 ## Run it yourself
 
-You need Linux, an NVIDIA card with 32 GB (we used an RTX 5090), CUDA with cuBLAS, about 48 GB of RAM or more, and about 170 GB of free disk while converting.
+You need Linux, an NVIDIA card with 32 GB (we used an RTX 5090), CUDA with cuBLAS and about 48 GB of RAM or more.
+Free disk: about 37 GB for normal Qwen4 only. For LastKV too, about 170 GB while converting and 73 GB afterwards.
 The camera pictures are in this repo, so **the memory test needs no robot model and no simulator**.
 
 ```bash

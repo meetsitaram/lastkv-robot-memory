@@ -1,6 +1,6 @@
 # Where things live. Override any of these from the environment.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export MODELS="${MODELS:-$ROOT/models}"                       # needs about 180 GB while converting, 73 GB afterwards
+export MODELS="${MODELS:-$ROOT/models}"                       # needs about 170 GB while converting, 73 GB afterwards
 export LLAMA="${LLAMA:-$ROOT/llama.cpp}"
 export BASE="${BASE:-$MODELS/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf}"
 export MMPROJ="${MMPROJ:-$MODELS/mmproj-BF16.gguf}"
