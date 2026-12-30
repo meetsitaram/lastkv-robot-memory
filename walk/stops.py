@@ -1,6 +1,7 @@
 """Outside view of X2 at every stop of the recorded walk that TABLES.md shows, from the same scene, robot poses and objects.
   stops.py WALK.npz WALKDIR OUTDIR [VISIT ...]       (WALKDIR: where film.py wrote walk.json; without visits: the ones in results/)
-Also films each stop through the head camera again and compares it with the saved picture, to be sure the scene is the same one."""
+Also films each stop through the head camera again and compares it with the saved picture, to be sure the scene is the same one.
+CARPET=carpet_plain.png gives the calmer floor of the pictures in TABLES.md. The test pictures have the patterned one, so compare without it."""
 import json, pathlib, sys, numpy as np, film, render as R, mujoco
 from PIL import Image
 AZ, DIST, ELEV = 40, 2.2, -35                        # degrees from the table's direction, metres, degrees

@@ -12,7 +12,7 @@ python film.py out/walk.npz out/walk             # a picture every 2 seconds, an
 python video.py out/walk.npz out/walk 90 94 out/walk.mp4      # the video from the README (add CARPET=carpet_plain.png for its floor)
 ```
 
-`python stops.py out/walk.npz out/walk out/stops 10 75` takes the outside pictures of single stops that [TABLES.md](../TABLES.md) shows.
+`CARPET=carpet_plain.png python stops.py out/walk.npz out/walk out/stops 10 75` takes the outside pictures of single stops that [TABLES.md](../TABLES.md) shows.
 
 Then test on it: copy `out/walk` to `../data/mywalk` and pass `--walk data/mywalk` to `remember.py`.
 

@@ -23,7 +23,7 @@ def where(d, x): return f"{cell(d['a'])}<br>{'✅' if d['score'] else '❌'} tab
 
 out = ["# The memory test, table by table", "",
        "The robot walked for 47.5 minutes past 40 tables, round after round, and then answered from memory. Every table stop we asked about is below, with the question, the correct answer and what each setup said. "
-       "The upper picture shows X2 at the table in our MuJoCo scene ([`walk/stops.py`](walk/stops.py)). The lower one is what its head camera saw at that moment. The models only got head-camera pictures, one every 2 seconds. Back to the [README](README.md).", "",
+       "The upper picture shows X2 at the table in our MuJoCo scene ([`walk/stops.py`](walk/stops.py)). The lower one is what its head camera saw at that moment (the carpet was patterned in the test, the upper pictures have a calmer one). The models only got head-camera pictures, one every 2 seconds. Back to the [README](README.md).", "",
        "| Setup | What was on the table | Which table had the object |", "|---|---|---|"]
 for m, d in D.items():
     s = {k: [x["score"] for x in d.values() if x["kind"] == k] for k in ("what", "where")}
