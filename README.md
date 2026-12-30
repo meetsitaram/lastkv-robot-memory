@@ -43,7 +43,9 @@ On the 130-minute walk, which normal Qwen4 cannot hold, LastKV got 6.3 / 30 and 
 - It is not only the pictures: with the same walk written down as text, LastKV gets 14 / 32 at 47.5 minutes and normal Qwen4 31 / 32.
 - LastKV is good at unique facts in long text: 10 of 10 hidden codes at 399,486 tokens (8 of 10 at 199,542).
 
-**[See it table by table](TABLES.md)**: the robot's picture, the question, the correct answer and what each setup said, for all 40 tables.
+**[See it table by table](TABLES.md)**: X2 at the table, what its camera saw, the question, the correct answer and what each setup said, for all 40 tables.
+
+[![X2 at table 11: a red mug, a cup and cheese](pictures/stops/00044.jpg)](TABLES.md)
 
 Every answer is in [`results/`](results); `python summarize.py` prints all scores.
 
@@ -52,6 +54,7 @@ Every answer is in [`results/`](results); `python summarize.py` prints all score
 - LastKV runs here on **our own llama.cpp port**, not on the authors' code. Its attention matches their reference (relative error about 2e-4)
   up to 82,379 picture tokens. The list of far cells to read is taken from the port itself, and longer inputs were not compared.
 - We shrank LastKV to 4-bit ourselves, without an importance matrix. The normal file (Unsloth's) had one. Full-precision LastKV was not tested. 4-bit alone is not the cause: with sharing off the same 4-bit file does fine.
+- At a few stops a big object hides the table's number (fully at table 12 with the yellow cereal box and table 26 with the dinosaur backpack). All three setups missed "which table" there. It is the same for all of them.
 - Longer walks also have more repeat visits, so length and repetition are mixed.
 - One recorded walk for up to 47.5 minutes and another for 130, with 3 to 161 questions per score. Trust big gaps, not one or two answers.
 

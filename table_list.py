@@ -22,8 +22,8 @@ def what(d, x):
 def where(d, x): return f"{cell(d['a'])}<br>{'✅' if d['score'] else '❌'} table {x['table']}"
 
 out = ["# The memory test, table by table", "",
-       "The robot walked for 47.5 minutes past 40 tables, round after round, and then answered from memory. Every table stop we asked about is below, with one picture from its head camera "
-       "(the models saw them all, one every 2 seconds), the question, the correct answer and what each setup said. Back to the [README](README.md).", "",
+       "The robot walked for 47.5 minutes past 40 tables, round after round, and then answered from memory. Every table stop we asked about is below, with the question, the correct answer and what each setup said. "
+       "The upper picture shows X2 at the table in our MuJoCo scene ([`walk/stops.py`](walk/stops.py)). The lower one is what its head camera saw at that moment. The models only got head-camera pictures, one every 2 seconds. Back to the [README](README.md).", "",
        "| Setup | What was on the table | Which table had the object |", "|---|---|---|"]
 for m, d in D.items():
     s = {k: [x["score"] for x in d.values() if x["kind"] == k] for k in ("what", "where")}
@@ -31,13 +31,14 @@ for m, d in D.items():
 stops = sorted({v for _, v in KEYS}, key=lambda v: (V[v]["table"], v)); tables = sorted({V[v]["table"] for v in stops})
 out += ["", "- ✅ named, ❌ not named. The order is not checked, and near names count (\"plate\" for the bowl, \"glass\" for the cup).",
         "- *Not scored*: one-off objects, and objects partly cut off in the picture. For \"which table\", only the table number is scored, not the time.",
+        "- At a few stops a big object hides the number on the sign, fully at [table 12](#table-12) (31:17) and [table 26](#table-26) (33:25).",
         "- ↪ all three things in the wrong answer were on this same table, but on another visit.", "",
         "Made by [`table_list.py`](table_list.py) from [`results/`](results).", "", "**Go to table** " + " · ".join(f"[{t}](#table-{t})" for t in tables)]
 for t in tables:
-    out += ["", f"## Table {t}", "", f"| Robot's view | Question | {' | '.join(D)} |", "|---|---|" + "---|" * len(D)]
+    out += ["", f"## Table {t}", "", f"| X2 at the table, and what it saw | Question | {' | '.join(D)} |", "|---|---|" + "---|" * len(D)]
     for v in [v for v in stops if V[v]["table"] == t]:
         x = V[v]; k = min(range(len(W["frames"])), key=lambda k: abs(W["frames"][k] - middle(x)))
-        view = f'<img src="data/walk46/f/{k:05d}.jpg" width="240" alt="Table {t} at {ask.ts(middle(x))}"><br>{ask.ts(middle(x))}'
+        view = "<br>".join(f'<img src="{d}/{k:05d}.jpg" width="300" alt="{a} at table {t}, {ask.ts(middle(x))}">' for d, a in (("pictures/stops", "X2"), ("data/walk46/f", "Head camera"))) + f"<br>{ask.ts(middle(x))}"
         for kind, f in (("what", what), ("where", where)):
             if (kind, v) not in KEYS: continue
             q = re.sub(r" Answer (with|as).*", "", D["LastKV"][kind, v]["q"])

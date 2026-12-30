@@ -12,6 +12,8 @@ python film.py out/walk.npz out/walk             # a picture every 2 seconds, an
 python video.py out/walk.npz out/walk 90 94 out/walk.mp4      # the video from the README (add CARPET=carpet_plain.png for its floor)
 ```
 
+`python stops.py out/walk.npz out/walk out/stops 10 75` takes the outside pictures of single stops that [TABLES.md](../TABLES.md) shows.
+
 Then test on it: copy `out/walk` to `../data/mywalk` and pass `--walk data/mywalk` to `remember.py`.
 
 - **Robot meshes.** Run `setup/fetch_x2_description.sh` in [x2-perception](https://github.com/meetsitaram/x2-perception). It needs AgiBot's X2_URDF v1.3.0 zip, which AgiBot no longer serves; that script's header explains the options.
