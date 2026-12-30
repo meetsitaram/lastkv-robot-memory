@@ -149,11 +149,18 @@ bash setup/3_convert.sh      # reads LastKV from Hugging Face and makes the 4-bi
 bash with_server.sh base 32768 256 python3 example.py            # one request, to see that it works
 bash with_server.sh base 32768 256 python3 remember.py base --minutes 8
 
-bash run_all.sh base         # everything; roughly 1 hour
-bash run_all.sh lastkv       # everything; roughly 2 hours
+bash sweep.sh base "8 47.5"       # the two main questions at a short and a long walk: normal Qwen4,
+bash sweep.sh lastkv "8 47.5"     # LastKV,
+bash sweep.sh nosharing "8 47.5"  # and LastKV with KV sharing off. Without the lengths: every point in the plots
+                                  # (these three take about 20 minutes together)
+
+bash run_all.sh base         # the other tests too; roughly 1 hour
+bash run_all.sh lastkv       # roughly 2 hours
 ```
 
-Paths can be changed in [`config.sh`](config.sh). Your answers go to `runs/`. Expect small differences: a repeat run here gave 53.3 instead of 52.7 of 54.
+If the build does not find cuBLAS (some CUDA installs leave it out), pass its place with `CMAKE_ARGS="-DCUDA_cublas_LIBRARY=... -DCUDA_cublasLt_LIBRARY=..." bash setup/1_build.sh`.
+
+Paths can be changed in [`config.sh`](config.sh). Your answers go to `runs/`. Expect small differences: run again from a fresh copy at 8 and 47.5 minutes, normal Qwen4 and sharing off gave the same answers word for word, and LastKV got 44.0 instead of 43.2 of 106 and 11 instead of 10 of 31.
 
 **Watch your RAM.** Without the two `MALLOC_` settings in `serve.sh` the server grew to over 80 GB and took other programs down.
 On a desktop, put a hard limit on it: `systemd-run --user --scope -p MemoryMax=36G -p MemorySwapMax=0 bash run_all.sh lastkv`.
