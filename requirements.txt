@@ -1,0 +1,9 @@
+huggingface_hub
+numpy
+torch
+transformers
+safetensors
+sentencepiece
+requests
+tqdm
+matplotlib

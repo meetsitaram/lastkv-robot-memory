@@ -1,0 +1,690 @@
+{
+ "log": [
+  [
+   1,
+   [
+    "mango_1",
+    "cup_1",
+    "orange_1"
+   ],
+   "1: mango, cup, orange"
+  ],
+  [
+   2,
+   [
+    "cheese_1",
+    "tape_purple",
+    "garlic_1"
+   ],
+   "2: cheese, tape, garlic"
+  ],
+  [
+   3,
+   [
+    "sponge_2",
+    "fork_1",
+    "banana_1"
+   ],
+   "3: sponge, fork, banana"
+  ],
+  [
+   4,
+   [
+    "bread_1",
+    "cucumber_1",
+    "carrot_2"
+   ],
+   "4: bread, cucumber, carrot"
+  ],
+  [
+   5,
+   [
+    "broccoli_1",
+    "apple_2",
+    "tomato_1"
+   ],
+   "5: broccoli, apple, tomato"
+  ],
+  [
+   6,
+   [
+    "orange_1",
+    "spoon_1",
+    "cup_1"
+   ],
+   "6: orange, spoon, can"
+  ],
+  [
+   7,
+   [
+    "bowl_2",
+    "eggplant_1",
+    "mango_1"
+   ],
+   "7: plate, eggplant, apple"
+  ],
+  [
+   8,
+   [
+    "garlic_1",
+    "fork_1",
+    "carrot_2"
+   ],
+   "8: garlic, fork, carrot"
+  ],
+  [
+   9,
+   [
+    "apple_2",
+    "broccoli_1",
+    "bread_1"
+   ],
+   "9: apple, broccoli, bread"
+  ],
+  [
+   10,
+   [
+    "cucumber_1",
+    "tomato_1",
+    "banana_1"
+   ],
+   "10: cucumber, apple, banana"
+  ],
+  [
+   11,
+   [
+    "mug_2",
+    "cup_1",
+    "cheese_1"
+   ],
+   "11: red cup, yellow cup, green apple"
+  ],
+  [
+   12,
+   [
+    "mango_1",
+    "fork_1",
+    "orange_1"
+   ],
+   "12: mango, fork, orange"
+  ],
+  [
+   13,
+   [
+    "carrot_2",
+    "sponge_2",
+    "bowl_2"
+   ],
+   "13: carrot, sponge, plate"
+  ],
+  [
+   14,
+   [
+    "tomato_1",
+    "banana_1",
+    "spoon_1"
+   ],
+   "14: apple, banana, spoon"
+  ],
+  [
+   15,
+   [
+    "cup_1",
+    "cheese_1",
+    "cucumber_1"
+   ],
+   "15: cup, cheese, cucumber"
+  ],
+  [
+   16,
+   [
+    "fork_1",
+    "bread_1",
+    "eggplant_1"
+   ],
+   "16: fork, bread, eggplant"
+  ],
+  [
+   17,
+   [
+    "mango_1",
+    "orange_1",
+    "garlic_1"
+   ],
+   "17: mango, orange, garlic"
+  ],
+  [
+   18,
+   [
+    "sponge_2",
+    "bowl_2",
+    "carrot_2"
+   ],
+   "18: sponge, bowl, carrot"
+  ],
+  [
+   19,
+   [
+    "cheese_1",
+    "banana_1",
+    "apple_2"
+   ],
+   "19: cheese, banana, apple"
+  ],
+  [
+   20,
+   [
+    "cucumber_1",
+    "broccoli_1",
+    "spoon_1"
+   ],
+   "20: cucumber, broccoli, spoon"
+  ],
+  [
+   21,
+   [
+    "garlic_1",
+    "cutting_board_2",
+    "bread_1"
+   ],
+   "number: 21. crumpled paper, cutting board, cloth."
+  ],
+  [
+   22,
+   [
+    "fork_1",
+    "orange_1",
+    "cup_1"
+   ],
+   "22: fork, orange, cup"
+  ],
+  [
+   23,
+   [
+    "apple_2",
+    "carrot_2",
+    "cheese_1"
+   ],
+   "23: apple, carrot, cheese"
+  ],
+  [
+   24,
+   [
+    "bowl_2",
+    "tomato_1",
+    "mango_1"
+   ],
+   "24: plate, tomato, apple"
+  ],
+  [
+   25,
+   [
+    "garlic_1",
+    "bread_1",
+    "spoon_1"
+   ],
+   "25: garlic, bread, spoon"
+  ],
+  [
+   26,
+   [
+    "banana_1",
+    "eggplant_1",
+    "orange_1"
+   ],
+   "26: banana, eggplant, orange"
+  ],
+  [
+   27,
+   [
+    "sponge_2",
+    "cheese_1",
+    "cup_1"
+   ],
+   "27: sponge, cheese, cup"
+  ],
+  [
+   28,
+   [
+    "tomato_1",
+    "apple_2",
+    "cucumber_1"
+   ],
+   "28: tomato, apple, cucumber"
+  ],
+  [
+   29,
+   [
+    "spoon_1",
+    "bread_1",
+    "broccoli_1"
+   ],
+   "number: 29, spoon, bread, broccoli"
+  ],
+  [
+   30,
+   [
+    "carrot_2",
+    "bowl_2",
+    "fork_1"
+   ],
+   "30: carrot, plate, fork"
+  ],
+  [
+   31,
+   [
+    "eggplant_1",
+    "banana_1",
+    "cup_1"
+   ],
+   "31: eggplant, banana, cup"
+  ],
+  [
+   32,
+   [
+    "apple_2",
+    "sponge_2",
+    "tomato_1"
+   ],
+   "32: apple, sponge, tomato"
+  ],
+  [
+   33,
+   [
+    "cheese_1",
+    "garlic_1",
+    "bread_1"
+   ],
+   "33: cheese wedge, crumpled paper, bread"
+  ],
+  [
+   34,
+   [
+    "can_2",
+    "orange_1",
+    "mango_1"
+   ],
+   "34: pepsi can, orange, apple"
+  ],
+  [
+   35,
+   [
+    "broccoli_1",
+    "cucumber_1",
+    "eggplant_1"
+   ],
+   "35: broccoli, cucumber, eggplant"
+  ],
+  [
+   36,
+   [
+    "spoon_1",
+    "carrot_2",
+    "sponge_2"
+   ],
+   "36: spoon, carrot, sponge"
+  ],
+  [
+   37,
+   [
+    "fork_1",
+    "garlic_1",
+    "cup_1"
+   ],
+   "37: fork, garlic, cup"
+  ],
+  [
+   38,
+   [
+    "scissors_red",
+    "orange_1",
+    "cheese_1"
+   ],
+   "38: scissors, orange, cheese"
+  ],
+  [
+   39,
+   [
+    "banana_1",
+    "tomato_1",
+    "broccoli_1"
+   ],
+   "39: banana, apple, broccoli"
+  ],
+  [
+   40,
+   [
+    "spoon_1",
+    "bowl_2",
+    "carrot_2"
+   ],
+   "40: spoon, bowl, carrot"
+  ],
+  [
+   1,
+   [
+    "apple_2",
+    "bread_1",
+    "sponge_2"
+   ],
+   "1: apple, rock, sponge"
+  ],
+  [
+   2,
+   [
+    "cup_1",
+    "fork_1",
+    "orange_1"
+   ],
+   "Thinking Process:\nThe user wants the number on the table's sign and the three objects from left to right.\n\nLooking at the images: the sign clearly shows \"2\". On the table, from left to right: a yellow cup (with some red/orange design), a fork (golden"
+  ],
+  [
+   3,
+   [
+    "eggplant_1",
+    "mango_1",
+    "cheese_1"
+   ],
+   "3: eggplant, mango, cheese"
+  ],
+  [
+   4,
+   [
+    "spoon_1",
+    "banana_1",
+    "broccoli_1"
+   ],
+   "4: spoon, banana, broccoli"
+  ],
+  [
+   5,
+   [
+    "sponge_2",
+    "cucumber_1",
+    "carrot_2"
+   ],
+   "5: sponge, cucumber, carrot"
+  ],
+  [
+   6,
+   [
+    "bowl_2",
+    "tomato_1",
+    "apple_2"
+   ],
+   "6: plate, apple, apple"
+  ],
+  [
+   7,
+   [
+    "orange_1",
+    "fork_1",
+    "bread_1"
+   ],
+   "7: orange, fork, bread"
+  ],
+  [
+   8,
+   [
+    "spoon_1",
+    "cheese_1",
+    "mango_1"
+   ],
+   "8: spoon, cheese, apple"
+  ],
+  [
+   9,
+   [
+    "cucumber_1",
+    "carrot_2",
+    "cup_1"
+   ],
+   "9: cucumber, carrot, cup"
+  ],
+  [
+   10,
+   [
+    "broccoli_1",
+    "sponge_2",
+    "pencil_case_pink"
+   ],
+   "10: broccoli, sponge, egg"
+  ],
+  [
+   11,
+   [
+    "bowl_2",
+    "garlic_1",
+    "tomato_1"
+   ],
+   "Thinking Process:\nThe user wants me to identify the number on the table's sign and list the three objects on the table from left to right.\n\nLooking at the image: there's a sign with \"11\" written on it. On the table, from left to right: a plate"
+  ],
+  [
+   12,
+   [
+    "banana_1",
+    "eggplant_1",
+    "spoon_1"
+   ],
+   "12: banana, plum, spoon"
+  ],
+  [
+   13,
+   [
+    "cucumber_1",
+    "orange_1",
+    "cup_1"
+   ],
+   "13: cucumber, orange, cup"
+  ],
+  [
+   14,
+   [
+    "carrot_2",
+    "bread_1",
+    "cheese_1"
+   ],
+   "14: carrot, bread, cheese"
+  ],
+  [
+   15,
+   [
+    "bowl_2",
+    "fork_1",
+    "tomato_1"
+   ],
+   "15: plate, fork, tomato"
+  ],
+  [
+   16,
+   [
+    "apple_2",
+    "spoon_1",
+    "broccoli_1"
+   ],
+   "16: apple, lollipop, broccoli"
+  ],
+  [
+   17,
+   [
+    "sponge_2",
+    "eggplant_1",
+    "banana_1"
+   ],
+   "17: sponge, eggplant, banana"
+  ],
+  [
+   18,
+   [
+    "orange_1",
+    "mango_1",
+    "cucumber_1"
+   ],
+   "18: orange, mango, cucumber"
+  ],
+  [
+   19,
+   [
+    "garlic_1",
+    "coffee_mug_blue",
+    "bowl_2"
+   ],
+   "19: crumpled paper, green mug, white plate"
+  ],
+  [
+   20,
+   [
+    "carrot_2",
+    "apple_2",
+    "bread_1"
+   ],
+   "20: carrot, apple, bread"
+  ]
+ ],
+ "once": {
+  "backpack_blue": [
+   true,
+   true
+  ],
+  "backpack_dinosaurs": [
+   true,
+   true
+  ],
+  "book": [
+   false,
+   true
+  ],
+  "bookend": [
+   true,
+   true
+  ],
+  "can_1": [
+   true,
+   true
+  ],
+  "can_2": [
+   true,
+   true
+  ],
+  "cereal_1": [
+   true,
+   true
+  ],
+  "cereal_2": [
+   true,
+   true
+  ],
+  "coffee_mug_blue": [
+   true,
+   true
+  ],
+  "crayons_120": [
+   true,
+   true
+  ],
+  "cutting_board_2": [
+   true,
+   true
+  ],
+  "desk_lamp": [
+   true,
+   true
+  ],
+  "donut_2": [
+   true,
+   true
+  ],
+  "headset_black": [
+   true,
+   true
+  ],
+  "headset_box": [
+   true,
+   true
+  ],
+  "kettle_1": [
+   true,
+   true
+  ],
+  "keyboard_2": [
+   true,
+   true
+  ],
+  "knife_1": [
+   true,
+   true
+  ],
+  "laptop": [
+   true,
+   true
+  ],
+  "lunch_box_dots": [
+   true,
+   true
+  ],
+  "measuring_tape": [
+   true,
+   true
+  ],
+  "milk_1": [
+   true,
+   true
+  ],
+  "mouse_mat": [
+   true,
+   true
+  ],
+  "mouse_white": [
+   true,
+   true
+  ],
+  "mug_2": [
+   true,
+   true
+  ],
+  "pan_2": [
+   true,
+   true
+  ],
+  "pencil_case_horse": [
+   true,
+   true
+  ],
+  "pencil_case_pink": [
+   true,
+   true
+  ],
+  "school_bell": [
+   true,
+   true
+  ],
+  "scissors_red": [
+   true,
+   true
+  ],
+  "spatula_1": [
+   true,
+   true
+  ],
+  "tape_purple": [
+   true,
+   true
+  ],
+  "teapot_2": [
+   true,
+   true
+  ],
+  "toy_school_bus": [
+   false,
+   true
+  ],
+  "tray_1": [
+   true,
+   true
+  ],
+  "water_bottle_1": [
+   true,
+   true
+  ]
+ }
+}
