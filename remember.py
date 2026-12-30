@@ -13,14 +13,14 @@ import ask
 KINDS = ("where", "what", "next", "nth", "latest", "never")
 TEXT_TOKENS = {8: 27000, 24: 82000, 47.5: 163000}              # --as-text is padded to the length the pictures have
 
-def questions(W, M, recognised):
+def questions(W, M, recognised, n_what=30):
     end = M * 60; ks = [k for k, t in enumerate(W["frames"]) if t <= end]; end = W["frames"][ks[-1]]
     V = [x for x in W["visits"] if x["leave"] <= end]; rng = random.Random(1); Q = []
     three = "Which three things were on {}, left to right? Answer with the three things only."
     for x in V:
         if x["once"] and all(recognised[x["once"]]) and x["shown"][x["objects"].index(x["once"])] >= .9:
             Q.append(("where", x, f"At one point you saw {W['once'][x['once']]}. What number was on that table's sign, and at what time did you see it? Answer as: table number, minutes:seconds"))
-    step = max(1, len(V) // 30)
+    step = max(1, len(V) // n_what)
     for x in V[step // 2::step]:
         Q.append(("what", x, f"At {ask.ts((x['facing'] + x['leave']) / 2)} you stood at table {x['table']}. Which three things were on it at that time, left to right? Answer with the three things only."))
     where = {x["visit"]: x for x in W["visits"]}
@@ -64,9 +64,9 @@ def as_text(W, V, n):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("label"); ap.add_argument("--minutes", type=float, required=True); ap.add_argument("--walk", default="data/walk46")
-    ap.add_argument("--kinds", default=",".join(KINDS)); ap.add_argument("--think", action="store_true"); ap.add_argument("--as-text", action="store_true"); ap.add_argument("--list", action="store_true")
+    ap.add_argument("--kinds", default=",".join(KINDS)); ap.add_argument("--what", type=int, default=30, help="about how many 'what' questions"); ap.add_argument("--think", action="store_true"); ap.add_argument("--as-text", action="store_true"); ap.add_argument("--list", action="store_true")
     a = ap.parse_args(); walk = (ask.ROOT / a.walk).resolve(); W = json.load(open(walk / "walk.json")); M = a.minutes; kinds = a.kinds.split(",")
-    Q, ks, V, end = questions(W, M, json.load(open(ask.ROOT / "data/recognise.json"))["once"]); Q = [q for q in Q if q[0] in kinds]
+    Q, ks, V, end = questions(W, M, json.load(open(ask.ROOT / "data/recognise.json"))["once"], a.what); Q = [q for q in Q if q[0] in kinds]
     if a.list:
         for kind, x, q in Q: print(kind, "|", q, "|", x and (x["table"], x["objects"]))
         raise SystemExit

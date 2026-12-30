@@ -159,6 +159,7 @@ Without a GPU you can still check our numbers: `python check/questions.py` makes
 | `recall.py` | hidden codes in long text |
 | `example.py` | one request and its reply |
 | `run_all.sh`, `with_server.sh`, `serve.sh` | run everything, start and stop the model |
+| `sweep.sh` | the two main questions at many more walk lengths |
 | `results/`, `summarize.py`, `plot.py` | our answers, the scores, the plot |
 | `data/` | the camera pictures (5,328 of them) and what was really on the tables |
 | `setup/`, `patches/` | the build, the downloads, the LastKV port and the conversion |
