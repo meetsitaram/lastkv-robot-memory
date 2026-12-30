@@ -5,7 +5,7 @@
 The walk is real physics in MuJoCo, using the ACP walking policy from [x2-perception](https://github.com/meetsitaram/x2-perception) ([weights](https://huggingface.co/tinkerbuggy/x2-acp-contact-planner-tracker)).
 
 A simulated AgiBot X2 walks past 40 numbered tables, round after round, while the things on them change. A vision model gets
-the head-camera pictures, one every 2 seconds, and then has to answer questions from memory: *"At 16:20 you stood at table 5.
+the head-camera pictures, one every 2 seconds, and then has to answer questions from memory: *"At 12:33 you stood at table 5.
 Which three things were on it?"*
 
 We compare two models on the same pictures and the same questions, both in 4-bit on one RTX 5090 (32 GB):
@@ -13,27 +13,33 @@ We compare two models on the same pictures and the same questions, both in 4-bit
 - **Normal Qwen4** (35B-A3B)
 - **[LastKV-Qwen4-Preview](https://huggingface.co/ZefanCai/LastKV-Qwen4-Preview)**, the same size of model, but its notes about the past take roughly a third of the GPU memory, so a much longer walk fits on the same card ([their code](https://github.com/Zefan-Cai/LastKV))
 
-![Share of objects right against the length of the walk](pictures/plot.png)
+![What was on the table: share of objects right against the length of the walk](pictures/plot.png)
 
-| Walk | Question | Normal Qwen4 | LastKV |
-|---|---|---|---|
-| 8 min | which table had the one-off object | 6 / 6 | 6 / 6 |
-| 8 min | what was on table X at time T | 52.7 / 54 | 52.3 / 54 |
-| 12 min | which table had the one-off object | 8 / 8 | 7 / 8 |
-| 12 min | what was on table X at time T | 39.3 / 40 | 30.0 / 40 |
-| 16 min | which table had the one-off object | 11 / 11 | 10 / 11 |
-| 16 min | what was on table X at time T | 35.3 / 36 | 24.7 / 36 |
-| 24 min | which table had the one-off object | 14 / 16 | 8 / 16 |
-| 24 min | what was on table X at time T | 31.3 / 32 | 18.5 / 32 |
-| 47.5 min | which table had the one-off object | 27 / 31 | 11 / 31 |
-| 47.5 min | what was on table X at time T | 31.3 / 32 | 12.2 / 32 |
-| 130 min | which table had the one-off object | does not fit | 11 / 30 |
-| 130 min | what was on table X at time T | does not fit | 6.3 / 30 (guessing gives about 18%) |
+![Which table had the object: share right against the length of the walk](pictures/plot-objects.png)
+
+| Walk | Normal Qwen4 | LastKV, KV sharing off | LastKV | Normal Qwen4 | LastKV, KV sharing off | LastKV |
+|---|---|---|---|---|---|---|
+| | **what was on table X** | | | **which table had the object** | | |
+| 4 min | 26.7 / 27 | 27.0 / 27 | 26.3 / 27 | 3 / 3 | 3 / 3 | 3 / 3 |
+| 8 min | 52.7 / 54 | 53.7 / 54 | 52.0 / 54 | 6 / 6 | 6 / 6 | 6 / 6 |
+| 12 min | 78.2 / 80 | 80.0 / 80 | 62.3 / 80 | 8 / 8 | 8 / 8 | 7 / 8 |
+| 16 min | 104.8 / 108 | 108.0 / 108 | 81.7 / 108 | 11 / 11 | 11 / 11 | 9 / 11 |
+| 20 min | 129.7 / 135 | 135.0 / 135 | 88.8 / 135 | 13 / 13 | 13 / 13 | 10 / 13 |
+| 24 min | 158.7 / 161 | 161.0 / 161 | 91.5 / 161 | 14 / 16 | 15 / 16 | 8 / 16 |
+| 28 min | 93.2 / 94 | 94.0 / 94 | 42.2 / 94 | 17 / 19 | 18 / 19 | 11 / 19 |
+| 32 min | 106.7 / 108 | 108.0 / 108 | 55.2 / 108 | 18 / 20 | 18 / 20 | 9 / 20 |
+| 40 min | 131.3 / 134 | 134.0 / 134 | 59.0 / 134 | 23 / 26 | 23 / 26 | 13 / 26 |
+| 47.5 min | 104.3 / 106 | 105.7 / 106 | 43.2 / 106 | 27 / 31 | 27 / 31 | 10 / 31 |
+
+"What was on table X" gives a time and a table and asks for the three things on it. The other question names a one-off object and asks for its table.
+On the 130-minute walk, which normal Qwen4 cannot hold, LastKV got 6.3 / 30 and 11 / 30 (guessing the things gives about 18%).
 
 **What we saw**
 
-- LastKV holds the whole 130 minutes (3,900 pictures, about 450,000 tokens) in 31.3 GB. Normal Qwen4 stopped fitting between 229,376 and 262,144 tokens.
-- LastKV mixes up visits. At 47.5 minutes, all 21 of its wrong "what was on table X" answers match the *same table on another visit* (about 7 would by chance).
+- **The memory sharing causes the mix-ups.** LastKV lets 9 of its 10 long-memory layers read the notes (K/V) of layer 27. The same LastKV weights with
+  sharing switched off, so that every layer keeps its own notes, do as well as normal Qwen4. That also gives up the memory saving. Set `LASTKV_SHARING=off` to try it.
+- **It mostly finds the right table and the wrong visit.** At 47.5 minutes, 53 of LastKV's 80 answers that were not fully right are exactly what was on the *same table on another visit* (about 4 would by chance).
+- LastKV holds the whole 130 minutes (3,900 pictures, about 450,000 tokens) in 31.3 GB. Normal Qwen4 fits 60 minutes (206,839 tokens, 98% right) and stopped fitting between 229,376 and 262,144 tokens.
 - It is not only the pictures: with the same walk written down as text, LastKV gets 14 / 32 at 47.5 minutes and normal Qwen4 31 / 32.
 - LastKV is good at unique facts in long text: 10 of 10 hidden codes at 399,486 tokens (8 of 10 at 199,542).
 
@@ -43,9 +49,9 @@ Every answer is in [`results/`](results); `python summarize.py` prints all score
 
 - LastKV runs here on **our own llama.cpp port**, not on the authors' code. Its attention matches their reference (relative error about 2e-4)
   up to 82,379 picture tokens. The list of far cells to read is taken from the port itself, and longer inputs were not compared.
-- We shrank LastKV to 4-bit ourselves, without an importance matrix. The normal file (Unsloth's) had one. Full-precision LastKV was not tested.
+- We shrank LastKV to 4-bit ourselves, without an importance matrix. The normal file (Unsloth's) had one. Full-precision LastKV was not tested. 4-bit alone is not the cause: with sharing off the same 4-bit file does fine.
 - Longer walks also have more repeat visits, so length and repetition are mixed.
-- One recorded walk for up to 47.5 minutes and another for 130, with 6 to 54 questions per score. Trust big gaps, not one or two answers.
+- One recorded walk for up to 47.5 minutes and another for 130, with 3 to 161 questions per score. Trust big gaps, not one or two answers.
 
 ## How the local Qwen worker is set up
 
@@ -122,10 +128,10 @@ user       The walk is over. Which three things were on table 5 the first time y
 
 ### Does it understand time?
 
-It has no clock. Each picture has its time written in front of it, so "at 16:20" is something the model can look up in what it read.
+It has no clock. Each picture has its time written in front of it, so "at 12:33" is something the model can look up in what it read.
 Normal Qwen4, on the 47.5-minute walk:
 
-- **Given a time, find the table:** 31.3 of 32. About half of those times are not exactly on a picture, and it did as well on them.
+- **Given a time, say what was on the table:** 104.3 of 106. About half of those times are not exactly on a picture, and it did as well on them.
 - **Given an object, tell the time:** when it named the right table, its time was within 5 seconds in 25 of 27 cases.
 - **History without a time** ("the last time you stopped there", "the very next table"): about 9 of 38 when it answers at once, 34 of 38 when it may think first.
 
@@ -162,7 +168,7 @@ Without a GPU you can still check our numbers: `python check/questions.py` makes
 | `recall.py` | hidden codes in long text |
 | `example.py` | one request and its reply |
 | `run_all.sh`, `with_server.sh`, `serve.sh` | run everything, start and stop the model |
-| `sweep.sh` | the two main questions at many more walk lengths |
+| `sweep.sh` | the runs behind the two plots: `base`, `lastkv` or `nosharing` |
 | `results/`, `summarize.py`, `plot.py` | our answers, the scores, the plot |
 | `data/` | the camera pictures (5,328 of them) and what was really on the tables |
 | `setup/`, `patches/` | the build, the downloads, the LastKV port and the conversion |

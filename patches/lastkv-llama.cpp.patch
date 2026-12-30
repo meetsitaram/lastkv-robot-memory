@@ -1,5 +1,5 @@
 diff --git a/conversion/qwen4exp.py b/conversion/qwen4exp.py
-index d3cdb6f49..b647c2188 100644
+index d3cdb6f..b647c21 100644
 --- a/conversion/qwen4exp.py
 +++ b/conversion/qwen4exp.py
 @@ -124,6 +124,13 @@ class Qwen4ExpTextModel(_Qwen35MRopeMixin, _LinearAttentionVReorderBase):
@@ -74,7 +74,7 @@ index d3cdb6f49..b647c2188 100644
          shards = [self._ple_shards[i] for i in sorted(self._ple_shards)]
          rows = 0
 diff --git a/gguf-py/gguf/utility.py b/gguf-py/gguf/utility.py
-index 154351d8e..1efae045b 100644
+index 154351d..1efae04 100644
 --- a/gguf-py/gguf/utility.py
 +++ b/gguf-py/gguf/utility.py
 @@ -86,8 +86,17 @@ class RemoteTensor:
@@ -126,7 +126,7 @@ index 154351d8e..1efae045b 100644
              return 200 <= response.status_code < 400
          except requests.RequestException:
 diff --git a/src/llama-arch.cpp b/src/llama-arch.cpp
-index a403a4525..27dda4957 100644
+index a403a45..27dda49 100644
 --- a/src/llama-arch.cpp
 +++ b/src/llama-arch.cpp
 @@ -921,6 +921,16 @@ static const std::map<llm_tensor, const char *> LLM_TENSOR_NAMES = {
@@ -164,7 +164,7 @@ index a403a4525..27dda4957 100644
      {LLM_TENSOR_INDEXER_SSMAX,              {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},
      {LLM_TENSOR_INDEXER_COMPRESSOR_WKV,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
 diff --git a/src/llama-arch.h b/src/llama-arch.h
-index 196b0a6ab..bdff4c42d 100644
+index 196b0a6..bdff4c4 100644
 --- a/src/llama-arch.h
 +++ b/src/llama-arch.h
 @@ -912,6 +912,16 @@ enum llm_tensor {
@@ -185,7 +185,7 @@ index 196b0a6ab..bdff4c42d 100644
      LLM_TENSOR_INDEXER_SSMAX,
      LLM_TENSOR_INDEXER_COMPRESSOR_WKV,
 diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
-index 21967fd74..c001a021e 100644
+index 21967fd..c001a02 100644
 --- a/src/llama-graph.cpp
 +++ b/src/llama-graph.cpp
 @@ -755,6 +755,9 @@ void llm_graph_input_attn_kv::set_input(const llama_ubatch * ubatch) {
@@ -209,7 +209,7 @@ index 21967fd74..c001a021e 100644
      // kv_rows and the mask stay unallocated if all attention layers have their own (e.g. qwen4exp QSA)
      mctx->get_attn()->set_input_attn_mask(inp_attn->self_attn_mask, ubatch, cparams.causal_attn);
 diff --git a/src/llama-graph.h b/src/llama-graph.h
-index ae0b65d4a..9e0b897b8 100644
+index ae0b65d..9e0b897 100644
 --- a/src/llama-graph.h
 +++ b/src/llama-graph.h
 @@ -442,6 +442,8 @@ public:
@@ -222,7 +222,7 @@ index ae0b65d4a..9e0b897b8 100644
  
      // note: assumes v_rot^2 == I
 diff --git a/src/llama-hparams.h b/src/llama-hparams.h
-index fcaef3fe2..a77add9ee 100644
+index fcaef3f..a77add9 100644
 --- a/src/llama-hparams.h
 +++ b/src/llama-hparams.h
 @@ -363,6 +363,15 @@ struct llama_hparams {
@@ -242,7 +242,7 @@ index fcaef3fe2..a77add9ee 100644
      // head-size slots per cached indexer row, the last one holds the pooled key
      uint32_t indexer_kpool_row = 3;
 diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
-index ecd14c68d..ed0bb4ffe 100644
+index ecd14c6..ed0bb4f 100644
 --- a/src/llama-kv-cache.cpp
 +++ b/src/llama-kv-cache.cpp
 @@ -260,8 +260,13 @@ llama_kv_cache::llama_kv_cache(
@@ -302,7 +302,7 @@ index ecd14c68d..ed0bb4ffe 100644
      kv->set_input_v_idxs(dst, ubatch, sinfos[i_cur]);
  }
 diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
-index 07cd83ea2..ab1087144 100644
+index 07cd83e..ab10871 100644
 --- a/src/llama-kv-cache.h
 +++ b/src/llama-kv-cache.h
 @@ -181,6 +181,7 @@ public:
@@ -326,7 +326,7 @@ index 07cd83ea2..ab1087144 100644
      ggml_type type_v() const;
  
 diff --git a/src/llama-memory-hybrid-idx.cpp b/src/llama-memory-hybrid-idx.cpp
-index 0e26705df..fc0f8d671 100644
+index 0e26705..fc0f8d6 100644
 --- a/src/llama-memory-hybrid-idx.cpp
 +++ b/src/llama-memory-hybrid-idx.cpp
 @@ -65,6 +65,9 @@ llama_memory_hybrid_idx::llama_memory_hybrid_idx(
@@ -340,7 +340,7 @@ index 0e26705df..fc0f8d671 100644
  
          return new llama_kv_cache(
 diff --git a/src/llama-model.h b/src/llama-model.h
-index 68d295db5..5a5c1b84e 100644
+index 68d295d..5a5c1b8 100644
 --- a/src/llama-model.h
 +++ b/src/llama-model.h
 @@ -621,6 +621,18 @@ struct llama_layer {
@@ -363,7 +363,7 @@ index 68d295db5..5a5c1b84e 100644
      struct ggml_tensor * hc_attn_down   = nullptr;
      struct ggml_tensor * hc_attn_up     = nullptr;
 diff --git a/src/models/models.h b/src/models/models.h
-index 60b573e78..bcfd6b6a7 100644
+index 60b573e..bcfd6b6 100644
 --- a/src/models/models.h
 +++ b/src/models/models.h
 @@ -3303,6 +3303,23 @@ struct llama_model_qwen4exp : public llama_model_base {
@@ -391,7 +391,7 @@ index 60b573e78..bcfd6b6a7 100644
          llm_graph_input_kpool * build_inp_kpool(const llama_memory_hybrid_idx_context * mctx_hyb);
  
 diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
-index 3a653fe38..00c3a9227 100644
+index 3a653fe..5475d30 100644
 --- a/src/models/qwen4exp.cpp
 +++ b/src/models/qwen4exp.cpp
 @@ -80,6 +80,13 @@ void llama_model_qwen4exp::load_arch_hparams(llama_model_loader & ml) {
@@ -432,7 +432,20 @@ index 3a653fe38..00c3a9227 100644
          } else {
              create_merged(LLM_TENSOR_ATTN_QKV_GATE, LLM_TENSOR_ATTN_QKV, LLM_TENSOR_ATTN_GATE, n_embd, key_dim * 2 + value_dim, value_dim,
                      layer.wqkv_z, layer.wqkv, layer.wqkv_gate);
-@@ -1149,7 +1173,9 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
+@@ -350,6 +374,12 @@ void llama_model_qwen4exp::load_arch_tensors(llama_model_loader & ml) {
+         nextn.hc_head_down = create_tensor(tn(LLM_TENSOR_NEXTN_HC_HEAD_DOWN, "weight", il), { hc_dim, hc_lr }, mtp_flags);
+         nextn.hc_head_up   = create_tensor(tn(LLM_TENSOR_NEXTN_HC_HEAD_UP,   "weight", il), { hc_lr, hc_dim }, mtp_flags);
+     }
++
++    // LASTKV_SHARING=off: same weights, but every layer keeps and reads its own K/V, as in the original model. For comparison only.
++    const char * sharing = getenv("LASTKV_SHARING");
++    if (sharing && std::string(sharing) == "off") {
++        this->hparams.lastkv_donor = -1;
++    }
+ }
+ 
+ llama_model::memory_layers llama_model_qwen4exp::get_memory_layers(const llama_memory_params & params, const llama_cparams &) const {
+@@ -1149,7 +1179,9 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
  
      // keep the cells of the live picked pools and the tail, -inf elsewhere
      // all retained cells are in the token's sequence, so the kq_mask is not needed
@@ -443,7 +456,7 @@ index 3a653fe38..00c3a9227 100644
          GGML_ASSERT(sel_rows != nullptr);
          GGML_ASSERT(kpool*n_top_pool + inp_kpool->tail_idxs->ne[0] == inp_kpool->n_sel);
  
-@@ -1171,7 +1197,7 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
+@@ -1171,7 +1203,7 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
          return sel;
      }
  
@@ -452,7 +465,7 @@ index 3a653fe38..00c3a9227 100644
          GGML_ASSERT(kpool*n_top_pool + inp_kpool->tail_idxs->ne[0] == inp_kpool->n_sel);
  
          ggml_tensor * keep = ggml_fill(ctx0, ggml_new_tensor_1d(ctx0, type_mask, inp_kpool->n_kv), 0.0f);
-@@ -1192,6 +1218,18 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
+@@ -1192,6 +1224,18 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
  
      ggml_build_forward_expand(gf, sel_idx);
  
@@ -471,7 +484,7 @@ index 3a653fe38..00c3a9227 100644
      // TODO: figure out to reduce the large copmute buffer that this creates
  
      // scatter zeros for the selected cells into an all -inf row, each dead slot into its own dump row n_kv + slot
-@@ -1235,6 +1273,181 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
+@@ -1235,6 +1279,181 @@ ggml_tensor * llama_model_qwen4exp::graph::build_qsa_mask(
      return sel;
  }
  
@@ -653,7 +666,7 @@ index 3a653fe38..00c3a9227 100644
  // Dense GQA self-attention over the cells that the QSA mask keeps.
  ggml_tensor * llama_model_qwen4exp::graph::build_attn_qsa(
          llm_graph_input_attn_kv * inp,
-@@ -1387,6 +1600,8 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_attn(
+@@ -1387,6 +1606,8 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_attn(
          Kcur = ggml_pad(ctx0, Kcur, 0, 0, n_kv_pad, 0);
          Vcur = ggml_pad(ctx0, Vcur, 0, 0, n_kv_pad, 0);
          cur = build_attn_mha(Qcur, Kcur, Vcur, sel, nullptr, nullptr, nullptr, nullptr, nullptr, 0, kq_scale, il);
